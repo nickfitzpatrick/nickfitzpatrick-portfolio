@@ -14,11 +14,11 @@ image: /images/raid-cover.png
 
 A world model can imagine where a robot arm should end up, but not which motor command gets it there. RAID fills that gap by looking up similar past demonstrations.
 
-World models have done well in games and locomotion but struggle with manipulation. Inferring the 7-joint action between two visual states is hard: many actions lead to the same place, small changes in grip lead to very different outcomes, and friction can't be seen in an image. As Prof. Ken Goldberg (UC Berkeley AUTOLab) put it: "it's very hard to infer the associated robot commands."
+World models have done well in games and locomotion but struggle with manipulation. Inferring the 7-part action (position, rotation and grip) between two visual states is hard: many actions lead to the same place, small changes in grip lead to very different outcomes, and friction can't be seen in an image. As Prof. Ken Goldberg (UC Berkeley AUTOLab) put it: "it's very hard to infer the associated robot commands."
 
 ## Process
 
-We built a small add-on to a pretrained, frozen world model (GR-1) and predicts the action from the current state and the model's imagined next state.
+We built a small add-on to a pretrained, frozen world model (GR-1) that predicts the action from the current state and the model's imagined next state.
 
 It combines two guesses. One is a direct neural-network estimate. The other retrieves the three most similar transitions from a memory bank of training demonstrations and averages their actions. A learned gate decides, for each part of the action, how much to trust each guess; the gripper leans heavily on retrieval. During training, the retrieved guess was randomly dropped or jittered so the model couldn't simply copy it.
 

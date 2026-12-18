@@ -22,7 +22,7 @@ On the 1st of the month, a scheduled n8n check looks for that email. When it arr
 
 Claude then reads each photo and enters the sales into that month's spreadsheet. Anything it isn't confident about, like messy handwriting, notes in the margins or crossed-out lines, is highlighted in yellow.
 
-The spreadsheet is emailed to Emily, who checks the flagged entries, corrects them and confirms the totals. Once she emails back that it's accurate, the workflow picks up the corrected sheet and splits the sales into a payout spreadsheet for each vendor. Vendors' codes were written inconsistently, so we built a map from every variant to the right vendor.
+The spreadsheet is emailed to Emily, who checks the flagged entries, corrects them and confirms the totals. Once she emails back that it's accurate, the workflow picks up the corrected sheet and splits the sales into a payout spreadsheet for each vendor. Vendors' codes were written inconsistently, so I built a map from every variant to the right vendor.
 
 Last, it produces the month's analytics: which vendors had strong or weak months, which kinds of products sold well or poorly, how sales moved through the month, and how the month compares with previous months and years.
 
