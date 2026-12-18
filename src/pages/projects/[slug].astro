@@ -1,29 +1,23 @@
 ---
-import { getCollection } from 'astro:content';
-import ProjectLayout from '../../layouts/ProjectLayout.astro';
+// Old case-study URLs. Projects now open as cards on the homepage, so each page forwards there
+// (/?project=<slug>, handled in project-cards.js). Kept so existing links still work.
+import { PROJECTS } from '../../data/work-index.js';
 
-export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map(project => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+export function getStaticPaths() {
+  return PROJECTS.map((p) => ({ params: { slug: p.slug } }));
 }
 
-const { project } = Astro.props;
-const { Content } = await project.render();
-const { title, summary, tags, status, date, github, demo, image, award } = project.data;
+const to = `/?project=${Astro.params.slug}`;
 ---
-<ProjectLayout
-  title={title}
-  summary={summary}
-  tags={tags}
-  status={status}
-  date={date}
-  github={github}
-  demo={demo}
-  image={image}
-  award={award}
->
-  <Content />
-</ProjectLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Nick Fitzpatrick</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={to} />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <script is:inline define:vars={{ to }}>location.replace(to);</script>
+  </head>
+  <body><a href={to}>Open the project</a></body>
+</html>

@@ -8,6 +8,7 @@
 //  - a [data-self] card (SelfCard.astro: this site, an empty outline the fish swims in) has no case
 //    study: clicking it goes back to the top of the page.
 import { reducedMotion } from './env.js';
+import { PROJECTS } from '../data/work-index.js';
 
 const SLOTS = [[520, 70], [880, 150], [560, 430], [920, 500]];
 const NODE_GAP = 30;      // stage px from the end of the title to the centre of the node
@@ -288,4 +289,14 @@ export function initProjectCards(sectionEls) {
   document.fonts?.ready.then(() => { relayout = true; queue(); }); // line widths change once the title font loads
   document.fonts?.addEventListener?.('loadingdone', () => { relayout = true; queue(); }); // Switzer arrives late (third-party)
   update();
+
+  // Deep link: /?project=<slug> opens that card in its home category (the first in its `cats`).
+  // The old /projects/<slug> pages redirect here. The query is dropped so closing the card leaves a clean URL.
+  const linked = new URLSearchParams(location.search).get('project');
+  const home = PROJECTS.find((p) => p.slug === linked)?.cats[0];
+  if (home) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    const open = () => document.dispatchEvent(new CustomEvent('project:open', { detail: { cat: home, slug: linked } }));
+    if (document.readyState === 'complete') open(); else addEventListener('load', open, { once: true });
+  }
 }

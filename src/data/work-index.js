@@ -19,15 +19,15 @@ export const CATEGORIES = [
 
 // The first category in `cats` is the project's home: clicking its dot opens it in that section.
 export const PROJECTS = [
-  { slug: 'argus', title: 'Project Argus', hook: 'Finds the cheapest satellite ground-station layout for any coverage goal.', cats: ['optimization'] },
-  { slug: 'raid', title: 'RAID', hook: 'Teaches a robot arm new moves from 25 demonstrations by looking up similar past examples.', cats: ['ml'] },
-  { slug: 'sketchboard', title: 'Sketchboard', hook: 'Turns a hand-drawn sketch and a spoken note into an app mockup on iPad.', cats: ['ai', 'design', 'product'] },
-  { slug: 'emilys-sales-log', title: "Emily's Sales Log Automation", hook: 'Turns a month of handwritten sales logs into vendor billing, with the owner reviewing before anyone is billed.', cats: ['ai', 'product'] },
-  { slug: 'hermes-lab', title: 'Hermes Multi-Agent Lab', hook: 'An always-on agent server where AI-written code merges only after a second model reviews it and the checks pass.', cats: ['ai'] },
-  { slug: 'emergency-response', title: 'Emergency Response Allocation', hook: 'Shows where California should put emergency response centers, and when crash risk peaks.', cats: ['optimization', 'ml'] },
-  { slug: 'water-quality', title: 'Water Quality Violations', hook: 'Predicts which California water systems will break contamination limits before it happens.', cats: ['ml'] },
-  { slug: 'bizgrow-churn', title: 'BizGrow Customer Churn', hook: 'Traced a spike in lost customers to one oversold feature, with $29M in contracts at risk.', cats: ['data'] },
-  { slug: 'ieor-visit-day', title: 'IEOR Visit Day Scheduler', hook: 'Builds every visiting student a two-day schedule of faculty meetings from their preferences.', cats: ['optimization', 'design'] },
-  { slug: 'mars-power', title: 'Powering Mars Colonies', hook: 'Compares solar, fission and fusion for powering Mars colonies of 6 to 2,000 people.', cats: ['optimization', 'data'] },
-  { slug: 'voyla-database', title: 'Voyla! Database Design', hook: 'The full data stack behind a travel app: transactions, warehouse and analytics dashboard.', cats: ['data'] },
+  { slug: 'argus', title: 'Project Argus', hook: 'An optimization model that finds the lowest-cost satellite ground-station network for a given coverage goal.', cats: ['optimization'] },
+  { slug: 'raid', title: 'RAID', hook: 'A robot-learning model that predicts arm movements from just 25 demonstrations by retrieving similar past examples.', cats: ['ml'] },
+  { slug: 'sketchboard', title: 'Sketchboard', hook: 'An iPad app that turns a hand-drawn sketch and a spoken note into an app mockup.', cats: ['ai', 'design', 'product'] },
+  { slug: 'emilys-sales-log', title: "Emily's Sales Log Automation", hook: 'An automated workflow that reads handwritten sales logs and turns them into monthly vendor billing, with the owner reviewing first.', cats: ['ai', 'product'] },
+  { slug: 'hermes-lab', title: 'Hermes Multi-Agent Lab', hook: 'A self-hosted agent server, run from Slack, that merges AI-written code only after a second model approves it and checks pass.', cats: ['ai'] },
+  { slug: 'emergency-response', title: 'Emergency Response Allocation', hook: 'A decision-support dashboard showing where California should place emergency response centers and when crash risk peaks.', cats: ['optimization', 'ml'] },
+  { slug: 'water-quality', title: 'Water Quality Violations', hook: 'A prediction model that flags which California water systems are likely to break contamination limits.', cats: ['ml'] },
+  { slug: 'bizgrow-churn', title: 'BizGrow Customer Churn', hook: "A churn analysis that traced a SaaS company's spike in lost customers to one oversold feature, with $29M in contracts at risk.", cats: ['data'] },
+  { slug: 'ieor-visit-day', title: 'IEOR Visit Day Scheduler', hook: 'A scheduling tool that builds each visiting grad student a two-day schedule of faculty meetings from their preferences.', cats: ['optimization', 'design'] },
+  { slug: 'mars-power', title: 'Powering Mars Colonies', hook: 'A study comparing solar, fission and fusion power for Mars colonies of 6 to 2,000 people.', cats: ['optimization', 'data'] },
+  { slug: 'voyla-database', title: 'Voyla! Database Design', hook: 'A database system for a travel app, covering transactions, a data warehouse and an analytics dashboard.', cats: ['data'] },
 ];
