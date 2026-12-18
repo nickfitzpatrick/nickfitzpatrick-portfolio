@@ -3,6 +3,8 @@
 // In-page sections get a "you are here" dot; other links go to existing pages.
 interface Props { sections?: { id: string; label: string }[] }
 const { sections = [] } = Astro.props;
+// Nav links are hidden for now (Dec 2026): set SHOW_LINKS to true to bring them back.
+const SHOW_LINKS = false;
 const pages = [
   { href: '/background', label: 'Background' },
   { href: '/resume', label: 'Resume' },
@@ -10,12 +12,14 @@ const pages = [
 ---
 <header class="nav">
   <a class="nav__name" href="#top" data-snap>Nick Fitzpatrick</a>
-  <nav aria-label="Main">
-    <ul class="nav__links">
-      {sections.map((s) => <li><a class="nav__link" href={`#${s.id}`} data-section={s.id} data-snap>{s.label}</a></li>)}
-      {pages.map((p) => <li><a class="nav__link" href={p.href} data-snap>{p.label}</a></li>)}
-    </ul>
-  </nav>
+  {SHOW_LINKS && (
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        {sections.map((s) => <li><a class="nav__link" href={`#${s.id}`} data-section={s.id} data-snap>{s.label}</a></li>)}
+        {pages.map((p) => <li><a class="nav__link" href={p.href} data-snap>{p.label}</a></li>)}
+      </ul>
+    </nav>
+  )}
 </header>
 
 <script>
