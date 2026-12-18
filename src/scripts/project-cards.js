@@ -3,7 +3,8 @@
 //    and the gold node sits just after the end of the title, with the lines redrawn from there;
 //  - keyboard: Enter or Space opens a card and focus moves to its close button; Esc or × closes
 //    and returns focus to the card; tabbing to a card on another page scrolls to that page;
-//  - reduced motion: no tilt, no smooth scrolling;
+//  - reduced motion: no smooth scrolling;
+//  - open cards stay flat (no tilt under the pointer); only the sheen follows it;
 //  - the custom cursor ring only grows over closed cards;
 //  - a [data-self] card (SelfCard.astro: this site, an empty outline the fish swims in) has no case
 //    study: clicking it goes back to the top of the page.
@@ -35,7 +36,7 @@ export function initProjectCards(sectionEls) {
         return;
       }
       el.addEventListener('mouseenter', () => { if (st.open < 0) { st.hot = i; paint(st); } });
-      el.addEventListener('mouseleave', () => { if (st.open < 0) { st.hot = -1; paint(st); } el.style.setProperty('--tx', 0); el.style.setProperty('--ty', 0); });
+      el.addEventListener('mouseleave', () => { if (st.open < 0) { st.hot = -1; paint(st); } });
       el.addEventListener('click', (e) => { if (st.open < 0) { e.stopPropagation(); settleThenOpen(st, i); } });
       el.addEventListener('keydown', (e) => {
         if ((e.key === 'Enter' || e.key === ' ') && e.target === el && st.open < 0) { e.preventDefault(); settleThenOpen(st, i); }
@@ -50,7 +51,6 @@ export function initProjectCards(sectionEls) {
       el.addEventListener('mousemove', (e) => {
         if (st.open !== i || reduced) return;
         const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        el.style.setProperty('--tx', ((x - 0.5) * 2).toFixed(3)); el.style.setProperty('--ty', ((y - 0.5) * 2).toFixed(3));
         el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
       });
       const sc = el.querySelector('.pc-scroll');
