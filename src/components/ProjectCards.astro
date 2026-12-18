@@ -31,12 +31,10 @@ const caseStudy = (body: string) => {
   const mapped = Object.keys(LABELS).every((h) => parts.some((x) => x.heading === h));
   return parts.map((x) => ({ label: mapped ? LABELS[x.heading] ?? x.heading : x.heading, html: x.html }));
 };
-const catName = (id: string) => CATEGORIES.find((c) => c.id === id)?.name ?? id;
 const cards = (id: string) => PROJECTS.filter((p) => p.cats.includes(id)).map((p) => {
   const entry = entries.find((e) => e.slug === p.slug);
   if (!entry) throw new Error(`work-index.js: no project with slug "${p.slug}" in src/content/projects`);
-  const meta = [['Year', entry.data.date?.slice(0, 4)], ['Categories', p.cats.map(catName).join(', ')]].filter(([, v]) => v);
-  return { slug: p.slug, title: p.title, hook: p.hook, thumb: image(entry.data.image), big: image(entry.data.image, 1400), meta, sections: caseStudy(entry.body) };
+  return { slug: p.slug, title: p.title, hook: p.hook, thumb: image(entry.data.image), big: image(entry.data.image, 1400), sections: caseStudy(entry.body) };
 });
 // The category whose first card is this site (an empty outline the fish swims in; see SelfCard.astro).
 const SELF_CAT = 'design';
