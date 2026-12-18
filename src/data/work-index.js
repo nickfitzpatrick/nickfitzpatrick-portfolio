@@ -21,6 +21,7 @@ export const CATEGORIES = [
 export const PROJECTS = [
   { slug: 'argus', title: 'Project Argus', hook: 'An optimization model that finds the lowest-cost satellite ground-station network for a given coverage goal.', cats: ['optimization'] },
   { slug: 'raid', title: 'RAID', hook: 'A robot-learning model that predicts arm movements from just 25 demonstrations by retrieving similar past examples.', cats: ['ml'] },
+  { slug: 'geopogo', title: 'Geopogo', hook: "An AI platform that turns architects' site photos and early concepts into photorealistic designs, plus a building-code review pilot.", cats: ['ai'] },
   { slug: 'sketchboard', title: 'Sketchboard', hook: 'An iPad app that turns a hand-drawn sketch and a spoken note into an app mockup.', cats: ['ai', 'design', 'product'] },
   { slug: 'emilys-sales-log', title: "Emily's Sales Log Automation", hook: 'An automated workflow that reads handwritten sales logs and turns them into monthly vendor billing, with the owner reviewing first.', cats: ['ai', 'product'] },
   { slug: 'hermes-lab', title: 'Hermes Multi-Agent Lab', hook: 'A self-hosted agent server, run from Slack, that merges AI-written code only after a second model approves it and checks pass.', cats: ['ai'] },
