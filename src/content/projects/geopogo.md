@@ -22,7 +22,7 @@ I led UX/UI on a three-person engineering team, and we built and shipped the app
 
 Checking blueprints against building code is slow and manual. With a Canadian architecture firm, we piloted an AI-assisted review, starting with doors, windows and wheelchair accessibility.
 
-I designed the computer-vision data pipeline and database that turned about 100 real blueprints into structured training data. With the architects, I defined what to label, and coordinated the 10-person intern team doing the annotation while keeping the client and leadership aligned. I also built a retrieval step that pulls the relevant sections of the Canadian building code into the model's context.
+I co-designed the computer-vision data pipeline and database that turned about 100 real blueprints into structured training data. With the architects, I defined what to label, and coordinated the 10-person intern team doing the annotation while keeping the client and leadership aligned. I also built a retrieval step that pulls the relevant sections of the Canadian building code into the model's context.
 
 ## Outcome
 
