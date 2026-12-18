@@ -241,12 +241,12 @@ export function initProjectCards(sectionEls) {
     }
   }
 
-  // Closed cards are a fixed height, so a long title leaves less room for the hook: show only the
-  // hook lines that fit above the buffer (measured once fonts are in, since line widths change).
+  // Closed cards are a fixed height, so a long title leaves less room for the short line: show only the
+  // lines that fit above the buffer (measured once fonts are in, since line widths change).
   function fitHooks(st) {
     st.cards.forEach((el) => {
       if (el.classList.contains('open') || el.dataset.self !== undefined) return;
-      const t = el.querySelector('.pc-t'), h = el.querySelector('.pc-h');
+      const t = el.querySelector('.pc-t'), h = el.querySelector('.pc-s');
       const line = parseFloat(getComputedStyle(h).lineHeight) || 19.5;
       const room = TEXT_BOTTOM - (t.offsetTop + t.offsetHeight + 8); // offsets within the card's scroll box; 8: title-to-hook gap
       const n = Math.max(0, Math.floor(room / line));
