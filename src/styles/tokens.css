@@ -31,6 +31,15 @@
   --font-wi: 'Instrument Sans', sans-serif;
   --font-wi-mono: 'JetBrains Mono', monospace;
   --font-pc: 'Switzer', 'Instrument Sans', sans-serif; /* project cards section: Switzer only (loaded from Fontshare, see ProjectCards.astro) */
+  /* Project cards (editorial): serif for display text, sans for reading; warm inks */
+  --font-pc-serif: 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --font-pc-text: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --pc-ink: #f3f1ec;      /* titles, leads */
+  --pc-ink-2: #e8e5de;    /* section headings */
+  --pc-body: #c9c6bf;     /* body text, hooks */
+  --pc-mute: #a5a29b;     /* small text on closed cards */
+  --pc-accent: #3cc6b9;   /* crumb, bullets, links */
+  --pc-rule: #222c2d;     /* rules between sections */
   --betta-gradient: linear-gradient(90deg, var(--betta-teal) 0%, var(--betta-green) 42%, var(--betta-amber) 100%);
 
   /* Type: one display face, one body face */
