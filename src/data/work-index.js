@@ -24,7 +24,7 @@ export const PROJECTS = [
   { slug: 'geopogo', title: 'Geopogo', hook: "An AI platform that turns architects' site photos and early concepts into photorealistic designs, plus a building-code review pilot.", cats: ['ai'] },
   { slug: 'sketchboard', title: 'Sketchboard', hook: 'An iPad app that turns a hand-drawn sketch and a spoken note into an app mockup.', cats: ['ai', 'design', 'product'] },
   { slug: 'emilys-sales-log', title: "Emily's Sales Log Automation", hook: 'An automated workflow that turns a month of handwritten sales logs into vendor payout sheets and sales analytics, with the owner reviewing first.', cats: ['ai', 'product'] },
-  { slug: 'hermes-lab', title: 'Hermes Multi-Agent Lab', hook: 'An always-on agent server for ML research, where AI-written experiment code merges only after a second model reviews it.', cats: ['ai'] },
+  { slug: 'hermes-lab', title: 'Hermes Multi-Agent Lab', hook: 'A multi-agent AI environment, run from Slack, where one Hermes agent coordinates Claude, ChatGPT, Gemini and a local Qwen model.', cats: ['ai'] },
   { slug: 'emergency-response', title: 'Emergency Response Allocation', hook: 'A decision-support dashboard showing where California should place emergency response centers and when crash risk peaks.', cats: ['optimization', 'ml'] },
   { slug: 'water-quality', title: 'Water Quality Violations', hook: 'A prediction model that flags which California water systems are likely to break contamination limits.', cats: ['ml'] },
   { slug: 'bizgrow-churn', title: 'BizGrow Customer Churn', hook: "A churn analysis that traced a SaaS company's spike in lost customers to one oversold feature, with $29M in contracts at risk.", cats: ['data'] },

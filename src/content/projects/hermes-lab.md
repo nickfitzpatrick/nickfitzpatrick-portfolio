@@ -1,6 +1,6 @@
 ---
 title: "Hermes Multi-Agent Lab"
-summary: A cheap, secure, always-on agent server on a 64 GB Mac mini, reached through Slack, where AI-written code only merges after an independent reviewer model approves it and automated checks pass.
+summary: A central Hermes agent on a headless 64 GB Mac mini, run from Slack, that coordinates multiple Claude and ChatGPT subscriptions, Gemini and a local Qwen model, starting with an ML research pipeline where a separate model reviews all AI-written code.
 tags: [Hermes Agent, Qwen, Multi-Agent, Slack, Tailscale, Python]
 status: In Progress
 date: "2026-11"
@@ -10,20 +10,27 @@ image: /images/hermes-lab-cover.png
 
 ## Overview
 
-Hermes Multi-Agent Lab is an always-on agent server on a 64 GB Mac mini, built so a PhD friend can research and experiment with machine learning ideas, with AI agents writing the experiment code.
+A multi-agent AI environment on a headless 64 GB Mac mini. A central Hermes agent coordinates multiple Claude and ChatGPT subscriptions, Gemini and a locally hosted Qwen model, all through Slack.
 
-AI-written code can't be trusted unreviewed, so every change is checked by a second, different model before it merges. The setup was built in November 2026 and is now in its experimental phase.
+Submit a task in a Slack thread, and Hermes hands the work to the right agents and returns their results in the same thread. Instead of working across AI tools one at a time, I wanted a single entry point that could coordinate different models and connect their work into one workflow, using Hermes's built-in scheduling and skills.
 
 ## Process
 
-One model writes the code and a different model reviews it; nothing merges without both the reviewer and the automated checks signing off.
+Slack is the only way in, and the system's first job is an ML research pipeline with built-in code review.
 
-A coder agent implements a written experiment protocol exactly as specified, on its own git branch, with its own tests. The reviewer, a separate model with every tool switched off, checks the work against a checklist (fair baselines, sound numbers, controlled randomness, no data leakage) and only reports what it finds. Code merges only if the reviewer approved that exact commit and it passes linting, type checks, tests and a dry run. Bugs are planted on purpose to test whether the reviewer catches them.
+Slack access is limited to approved users, and remote maintenance runs through Tailscale and SSH keys. The system runs under a non-admin account, with access and permissions introduced in four tested stages, from a secure baseline toward greater autonomy.
 
-Security came first. Hermes Agent runs under a non-admin account on local Qwen models, adding cloud models only when a task needs them, and is reached through Slack by approved people only. It rolls out in four tested phases: secure foundation, prove the model, add integrations, then allow autonomy.
+I built the research pipeline to support a friend's PhD machine learning research, with separate agents for implementation and independent code review:
 
-Built with Hermes Agent, local Qwen models, Slack, Tailscale, git, pytest and Python.
+- **Implementation:** a coding agent develops each experiment on its own Git branch, with accompanying tests.
+- **Independent review:** a separate model, with no tool access, checks the code against a checklist covering baseline fairness, numerical correctness, controlled randomness and data leakage.
+- **Quality gates:** a change merges only if the reviewer approves that specific commit and it passes linting, type checks, automated tests and a dry run.
+- **Adversarial testing:** bugs are introduced on purpose to test whether the reviewer catches implementation and methodology problems.
+
+Built with Hermes Agent, Claude, ChatGPT, Gemini, Qwen, Slack, Tailscale, Python and Git.
 
 ## Outcome
 
-The first supervised run worked end to end: on a small PCA experiment, the coder wrote 186 lines, the checks passed, the reviewer approved, and the code merged.
+The first supervised run, a small PCA experiment, completed end to end: the coding agent produced 186 lines, all automated checks passed, the reviewer approved the commit, and the changes merged.
+
+Started November 2026; experimental and actively developing.
