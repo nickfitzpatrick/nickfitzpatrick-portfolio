@@ -27,7 +27,7 @@ I built the generation loop and designed the app.
 
 The loop runs on Gemma 4 26B, chosen for near-flagship quality at small-model speed, with built-in vision. It drafts a mockup, checks it automatically, critiques and revises it, then returns the approved version or the best of several tries.
 
-I also designed the interface and its design system, and connected the GPU backend (Lambda) and GitHub sign-in (via Nango). Built with SwiftUI, PencilKit, Gemma 4 26B, Lambda and Nango.
+I also designed the interface and its design system, and connected the GPU backend (Lambda). Nango was a hackathon requirement, so we used it to test a quick idea: sign in with GitHub, and once you're happy with a design, push the code behind it straight to a repo. Built with SwiftUI, PencilKit, Gemma 4 26B, Lambda and Nango.
 
 ## Outcome
 

@@ -23,7 +23,7 @@ export const PROJECTS = [
   { slug: 'raid', title: 'RAID', hook: 'A robot-learning model that predicts arm movements from just 25 demonstrations by retrieving similar past examples.', cats: ['ml'] },
   { slug: 'geopogo', title: 'Geopogo', hook: "An AI platform that turns architects' site photos and early concepts into photorealistic designs, plus a building-code review pilot.", cats: ['ai'] },
   { slug: 'sketchboard', title: 'Sketchboard', hook: 'An iPad app that turns a hand-drawn sketch and a spoken note into an app mockup.', cats: ['ai', 'design', 'product'] },
-  { slug: 'emilys-sales-log', title: "Emily's Sales Log Automation", hook: 'An automated workflow that reads handwritten sales logs and turns them into monthly vendor billing, with the owner reviewing first.', cats: ['ai', 'product'] },
+  { slug: 'emilys-sales-log', title: "Emily's Sales Log Automation", hook: 'An automated workflow that turns a month of handwritten sales logs into vendor payout sheets and sales analytics, with the owner reviewing first.', cats: ['ai', 'product'] },
   { slug: 'hermes-lab', title: 'Hermes Multi-Agent Lab', hook: 'A self-hosted agent server, run from Slack, that merges AI-written code only after a second model approves it and checks pass.', cats: ['ai'] },
   { slug: 'emergency-response', title: 'Emergency Response Allocation', hook: 'A decision-support dashboard showing where California should place emergency response centers and when crash risk peaks.', cats: ['optimization', 'ml'] },
   { slug: 'water-quality', title: 'Water Quality Violations', hook: 'A prediction model that flags which California water systems are likely to break contamination limits.', cats: ['ml'] },
