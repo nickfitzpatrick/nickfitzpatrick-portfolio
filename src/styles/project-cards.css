@@ -32,8 +32,12 @@
 .pc-net path { fill: none; stroke: rgba(var(--wi-teal-rgb), .33); stroke-dasharray: 1200; stroke-dashoffset: 1200; transition: stroke-dashoffset .9s var(--out), stroke .4s, stroke-width .3s; }
 .pc-net circle[data-s] { opacity: 0; }
 
-.pc-thumb { border-radius: 10px; background: repeating-linear-gradient(135deg, #0e0e0e 0 6px, #161616 6px 12px) center / cover; }
+.pc-thumb { position: relative; border-radius: 10px; background: repeating-linear-gradient(135deg, #0e0e0e 0 6px, #161616 6px 12px) center / cover; }
 .pc-thumb.has-img { background-image: var(--pc-img); }
+/* context label (Internship, Hackathon, Freelance) in the image's top-left corner */
+.pc-tag { position: absolute; top: 8px; left: 8px; padding: 3px 9px; border-radius: 99px; border: 1px solid #2a3536; background: #0b0f10cc;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 11px; line-height: 1.4; color: var(--pc-ink); letter-spacing: .01em; }
+.pc-card.open .pc-tag { top: 12px; left: 12px; font-size: 12px; }
 .pc-card.open .pc-thumb.has-img, .pc-card.expanded .pc-thumb.has-img { background-image: var(--pc-img-big, var(--pc-img)); }
 
 /* card: closed */

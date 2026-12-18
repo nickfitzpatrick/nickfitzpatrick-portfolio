@@ -4,7 +4,8 @@
 //             `id` is also the page anchor the hub scrolls to (#ai, #design, ...).
 // PROJECTS    one entry per project in src/content/projects (matched by `slug`).
 //             `title` and `hook` are written for this section; `short` (about 32 characters, one line)
-//             is the glanceable line on closed project cards (the full `hook` shows once a card opens); the thumbnail and the
+//             is the glanceable line on closed project cards (the full `hook` shows once a card opens);
+//             optional `tag` (e.g. 'Internship') is a small label in the corner of the card's image; the thumbnail and the
 //             case-study link come from the project file itself.
 //             `cats` lists category ids. Two or more = the dot sits between hubs and glows gold.
 export const CATEGORIES = [
@@ -22,9 +23,9 @@ export const CATEGORIES = [
 export const PROJECTS = [
   { slug: 'argus', title: 'Project Argus', short: 'Optimal satellite ground stations', hook: 'An optimization model that finds the lowest-cost satellite ground-station network for a given coverage goal.', cats: ['optimization'] },
   { slug: 'raid', title: 'RAID', short: 'Teaching robots to dream', hook: 'A robot-learning model that predicts arm movements from just 25 demonstrations by retrieving similar past examples.', cats: ['ml'] },
-  { slug: 'geopogo', title: 'Geopogo', short: 'AI services for architects', hook: "An AI platform that turns architects' site photos and early concepts into photorealistic designs, plus a building-code review pilot.", cats: ['ai'] },
-  { slug: 'sketchboard', title: 'Sketchboard', short: 'Turns sketches into mockups', hook: 'An iPad app that turns a hand-drawn sketch and a spoken note into an app mockup.', cats: ['ai', 'design', 'product'] },
-  { slug: 'emilys-sales-log', title: "Emily's Sales Log Automation", short: 'Automates sales and payout data', hook: 'An automated workflow that turns a month of handwritten sales logs into vendor payout sheets and sales analytics, with the owner reviewing first.', cats: ['ai', 'product'] },
+  { slug: 'geopogo', tag: 'Internship', title: 'Geopogo', short: 'AI services for architects', hook: "An AI platform that turns architects' site photos and early concepts into photorealistic designs, plus a building-code review pilot.", cats: ['ai'] },
+  { slug: 'sketchboard', tag: 'Hackathon', title: 'Sketchboard', short: 'Turns sketches into mockups', hook: 'An iPad app that turns a hand-drawn sketch and a spoken note into an app mockup.', cats: ['ai', 'design', 'product'] },
+  { slug: 'emilys-sales-log', tag: 'Freelance', title: "Emily's Sales Log Automation", short: 'Automates sales and payout data', hook: 'An automated workflow that turns a month of handwritten sales logs into vendor payout sheets and sales analytics, with the owner reviewing first.', cats: ['ai', 'product'] },
   { slug: 'hermes-lab', title: 'Hermes Multi-Agent Lab', short: 'Agent orchestration for research', hook: 'A multi-agent AI environment, run from Slack, where one Hermes agent coordinates Claude, ChatGPT, Gemini and a local Qwen model.', cats: ['ai'] },
   { slug: 'emergency-response', title: 'Emergency Response Allocation', short: 'Faster emergency response in CA', hook: 'A decision-support dashboard showing where California should place emergency response centers and when crash risk peaks.', cats: ['optimization', 'ml'] },
   { slug: 'water-quality', title: 'Water Quality Violations', short: 'Predicts CA water violations', hook: 'A prediction model that flags which California water systems are likely to break contamination limits.', cats: ['ml'] },

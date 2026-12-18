@@ -34,7 +34,7 @@ const caseStudy = (body: string) => {
 const cards = (id: string) => PROJECTS.filter((p) => p.cats.includes(id)).map((p) => {
   const entry = entries.find((e) => e.slug === p.slug);
   if (!entry) throw new Error(`work-index.js: no project with slug "${p.slug}" in src/content/projects`);
-  return { slug: p.slug, title: p.title, hook: p.hook, short: p.short, thumb: image(entry.data.image), big: image(entry.data.image, 1400), sections: caseStudy(entry.body) };
+  return { slug: p.slug, title: p.title, hook: p.hook, short: p.short, tag: p.tag, thumb: image(entry.data.image), big: image(entry.data.image, 1400), sections: caseStudy(entry.body) };
 });
 // The category whose first card is this site (an empty outline the fish swims in; see SelfCard.astro).
 const SELF_CAT = 'design';
