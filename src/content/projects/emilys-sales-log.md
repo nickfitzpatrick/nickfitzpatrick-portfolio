@@ -8,39 +8,24 @@ category: "AI & Machine Learning"
 image: /images/emilys-sales-log-cover.svg
 ---
 
-## Problem
+## Overview
 
-Emily's is an antique consignment store. Staff record each sale by hand on paper Daily Sales Log sheets, and whoever is working that day photographs the sheets on an iPhone. Each month, 30+ sheets have to become a record of sales by day and by vendor, so Emily can see what each vendor sold and bill them correctly.
+Emily's is an antique consignment store where every sale is written by hand on a paper log. This workflow turns a month of photographed logs into sales records and vendor billing.
 
-Built July–October 2026.
+Each month, 30+ sheets had to become a record of sales by day and by vendor, so Emily could see what each vendor sold and bill them correctly. I built the workflow from July to October 2026.
 
-## Approach
+## Process
 
-**Phase 1: Extraction and compilation.** A cloud-hosted n8n workflow that runs on the 1st of each month:
+A cloud-hosted n8n workflow runs on the 1st of every month and does the reading for her.
 
-1. Checks a Google Sheet before starting, then copies a spreadsheet file in Drive and logs the run.
-2. Checks Gmail for messages with log photos.
-3. Creates a Drive folder for the month, then processes the photos with JavaScript code nodes.
-4. Sends each photo to Claude through n8n's Anthropic "Analyze image" node to extract the sales data, then parses the result.
-5. Names each photo and uploads it to Drive.
-6. Checks whether each photo is usable. For usable photos, it builds the rows, runs checks, and appends the rows to the sheet.
+It collects the log photos from Gmail, files them in a new Drive folder for the month, and sends each one to Claude to read the handwriting. It checks that each photo is usable, then builds and checks the rows before adding them to a two-tab Google Sheet: sales by day (with daily and monthly totals and a chart) and sales by vendor. Entries with unclear handwriting are highlighted in yellow, with a note on what's unclear.
 
-The output is a two-tab Google Sheet:
+Emily reviews the sheet and corrects anything flagged, then sends it back, and the workflow turns it into billing for each vendor. Along the way it handles the messiness of real logs: sales that run over more than one line, no handwritten daily total to check against, and photos that show one page or two depending on who took them.
 
-- **Sales Records:** sales grouped by day, with daily totals, a monthly total, and an area chart of sales across the month.
-- **Vendor Records:** sales grouped by vendor, with each vendor's monthly total.
-- Entries with unclear handwriting are highlighted yellow, with a note saying what's unclear.
+It's built with n8n, Claude (Anthropic API), Gmail, Google Drive, Google Sheets and JavaScript.
 
-**Phase 2: Human review and vendor billing.** Emily gets the compiled sheet back with errors flagged. She corrects anything she sees, then sends the sheet back to the workflow, which parses it into billing for each vendor.
+## Outcome
 
-**Real-world details it handles.** Some sales take up more than one line, there's no handwritten daily total to check against, and photos show either one page or two depending on who took them.
+Six hours of monthly invoicing became a 5–10 minute review.
 
-## Results
-
-It turned the client's 6 hours of monthly invoicing into a 5–10 minute workflow.
-
-It was my first n8n project. It replaced a manual monthly task at a real store, with a person reviewing the AI's output before any vendor gets billed.
-
-## Stack
-
-n8n (cloud), Claude (Anthropic API), Gmail, Google Drive, Google Sheets, and JavaScript.
+It was my first n8n project, and it replaced a real manual task at a real store, with a person checking the AI's work before any vendor is billed.

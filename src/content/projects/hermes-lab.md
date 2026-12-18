@@ -8,35 +8,24 @@ category: "AI & Machine Learning"
 image: /images/hermes-lab-cover.png
 ---
 
-## Problem
+## Overview
 
-The goal is a cheap, secure agent server running all the time on a 64 GB Mac mini. The group reaches it through Slack and uses it to test business ideas. Each experiment tracks its cost, the time spent reviewing it, and the real outcome.
+Hermes Multi-Agent Lab is a cheap, secure agent server that runs all the time on a 64 GB Mac mini. A group of us reach it through Slack and use it to test business ideas.
 
-Built November 2026. Ongoing: the setup is complete and the lab is in its experimental phase.
+Each experiment tracks what it costs, how long it takes to review, and what actually came of it. The setup was built in November 2026 and is now in its experimental phase.
 
-## Approach
+## Process
 
-**Infrastructure.**
+Security came first, and AI-written code only gets merged after a second model and automated checks sign off.
 
-- Hermes Agent runs under a non-admin account.
-- It uses local models (Qwen 3.8 27B and Qwen3.6 35B-A3B) through Hermes Local Models. Cloud models (DeepSeek, Kimi, Fable) are added in tiers, only when a task needs them.
-- Remote access is through Tailscale, SSH keys, and Screen Sharing. Slack is the chat channel, with an allowlist.
-- The rollout has four phases, each tested before the next: secure foundation, prove the model, add integrations, allow autonomy.
+**Setup.** Hermes Agent runs under a non-admin account on local Qwen models, with cloud models (DeepSeek, Kimi, Fable) added only when a task needs them. Access is through Tailscale, SSH keys and Screen Sharing, with Slack as the chat channel behind an allowlist. It rolls out in four tested phases: secure foundation, prove the model, add integrations, then allow autonomy.
 
-**Autonomous research pipeline.**
+**Research pipeline.** A coder agent implements a written experiment exactly as specified, on its own git branch, with its own tests. A separate reviewer model, with every tool switched off, checks the work against a checklist (fair baselines, sound numbers, controlled randomness, no data leakage) and returns findings only. Code merges only if the reviewer approved that exact commit and it passes linting, type checks, tests and a dry run. The merge script refuses any change to the scripts, protocols or checks. Bugs are planted on purpose to test whether the reviewer catches them.
 
-- **Coder agent:** implements a written experiment protocol exactly as specified, on a git branch, and writes its own tests.
-- **Reviewer agent:** a different model with all tools turned off. It returns findings only, as structured JSON, judged against a checklist: fair baselines, numerical soundness, seed control, and no data leakage.
-- **Gate:** before anything can merge, the code has to pass ruff, pyright, pytest, and a dry run that checks the output format.
-- **merge.sh:** merges only when the reviewer approved that exact commit and the gate passes again. It refuses any change to the scripts, the protocols, or the check configuration.
-- **Adversarial testing:** bugs are planted on purpose to check whether the reviewer catches them.
+It's built with Hermes Agent, local Qwen models, Slack, Tailscale, git, uv, ruff, pyright, pytest, Python and Bash.
 
-## Results
+## Outcome
 
-First result: one supervised run on a toy PCA protocol. The coder wrote 186 lines, the gate passed, the reviewer approved, and the code was merged.
+The first supervised run worked end to end: on a small PCA experiment, the coder wrote 186 lines, the checks passed, the reviewer approved, and the code merged.
 
-It's a multi-agent system where AI-written code can only merge after an independent model reviews it and automated checks pass, with security built in from the start.
-
-## Stack
-
-Hermes Agent, Qwen (local), Slack, Tailscale, git, uv, ruff, pyright, pytest, Python, and Bash.
+The result is a multi-agent system where AI-written code reaches the main branch only after an independent model and automated checks agree, with security built in from the start.

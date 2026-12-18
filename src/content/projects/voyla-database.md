@@ -10,63 +10,28 @@ featured: false
 image: /images/data-cover.png
 ---
 
-## Context
+## Overview
 
-Voyla is an AI travel recommendation app that converts a user's saved Instagram posts, Threads content, and Google Maps pins into personalized destination and restaurant recommendations. The production database held 4,322 users, 172,644 interactions, and 53,520 locations at the time of analysis, with heavy geographic concentration in Taiwan (41%), Japan (24%), and Hong Kong (8%).
+Voyla is an AI travel app that turns a user's saved Instagram posts, Threads and Google Maps pins into personalized recommendations. For UC Berkeley's INDENG 215, we built its full data stack, from the app database to the analytics.
 
-The project — completed as part of UC Berkeley INDENG 215 — covered the full database lifecycle: OLTP design, ETL pipeline, OLAP warehouse, and analytics layer.
+At the time, the data held 4,322 users, 53,520 locations and 172,644 interactions, concentrated in Taiwan (41%), Japan (24%) and Hong Kong (8%).
 
-## OLTP Design (PostgreSQL, 3NF)
+## Process
 
-The transactional schema was built around 10 tables: 5 core entity tables (users, places, contents, tags, property_mapping) and 5 junction tables (user_places, user_contents, content_places, place_tags, place_properties) to handle many-to-many relationships cleanly.
+The data moves through four layers: the app database, a pipeline, a warehouse, and the tools that analyze it.
 
-Design choices: UUID primary keys throughout to avoid collision risk in distributed inserts; strict 3NF normalization to eliminate update anomalies in the tagging and property systems; and a `property_mapping` abstraction layer allowing new place attributes (cuisine type, price tier, accessibility flags) to be added without schema changes. Target SLA was 50–200 TPS with sub-100ms query latency on core read paths.
+**App database.** A PostgreSQL design with 10 tables: five for things like users, places and tags, and five linking them. It's fully normalized so updates stay consistent, and new place attributes such as cuisine or price can be added without changing the schema.
 
-## ETL Pipeline (Python)
+**Pipeline.** A Python job reloads the warehouse in parallel, driven by a config file, so adding a table is a config change rather than new code.
 
-The ETL used a drop-and-reload strategy rather than incremental CDC — appropriate for the data volume and update cadence. Structure: `extract.py` pulls from OLTP via psycopg2, `transform.py` applies column mapping and type coercion per a `config.py` manifest, `load.py` bulk-inserts into the OLAP target.
+**Warehouse.** A star schema on Azure PostgreSQL condenses the 10 tables into four dimensions around one interactions table, fast enough for the dashboard to query directly.
 
-`ThreadPoolExecutor` handled parallel table extraction to cut wall-clock time. The config-driven mapping layer meant adding a new dimension table required only a config change, not code edits.
+**Analytics.** A five-tab Streamlit dashboard covers growth, user segments, geography and retention. In Databricks, Spark analyses predicted which users were losing engagement, found users with similar tastes, and grouped places that tend to be saved together.
 
-## OLAP Warehouse (Star Schema, Azure PostgreSQL)
+## Outcome
 
-The analytical schema collapsed the 10-table OLTP model into 5 tables: 4 dimension tables (users, places, content, property) and 1 central fact table (interactions, 172,644 rows). INTEGER surrogate keys replaced UUIDs for join performance. Hosted on Azure Database for PostgreSQL.
+The stack surfaced what was happening in the product and where it could go next.
 
-The star schema was sized to support the Streamlit dashboard's query patterns without pre-aggregation — all five dashboard tabs query the fact table directly with dimension joins.
+November 2025 brought an 11x jump in activity, confirmed as real growth driven by people saving places. About 41.3% of users came back in their second month, settling at 25–27% by month three. The analysis found 342 pairs of users with closely matching tastes and 127 tight clusters of places, groundwork for recommendations.
 
-## Streamlit Dashboard
-
-Five-tab dashboard connected directly to the OLAP warehouse:
-
-- **Overview** — total users, locations, interactions; monthly growth trend
-- **User Segmentation** — engagement intensity distribution, power-user cohort breakdown
-- **Geographic Expansion** — location density by country/region, expansion opportunity heatmap
-- **Monthly Growth** — interaction volume timeline; November 2025 showed an 11x growth spike
-- **Cohort Retention** — M1 retention at 41.3%; stabilizes to 25–27% by M3
-
-## Databricks / Spark Analytics
-
-OLAP tables were loaded into Databricks as Delta tables and analyzed with Spark SQL. Four analyses:
-
-**Content Engagement** — daily interaction timeline and content-type breakdown. Confirmed the November 2025 spike was organic (not a data artifact) and driven disproportionately by place-save interactions.
-
-**User Engagement Intensity Prediction** — Logistic Regression (3-class) classifying users as low, medium, or high engagement based on interaction history. Features: total interactions, unique places saved, recency. Output used to identify users at risk of dropping to low engagement before they churn.
-
-**User Similarity Matrix** — Jaccard similarity over place-save sets for all user pairs. 342 user pairs exceeded the similarity threshold, forming the basis for a collaborative filtering recommendation layer.
-
-**Place Co-occurrence** — Jaccard similarity over co-save patterns across users, surfacing 127 tight location clusters (Jaccard > 0.9). Network graph visualization identified anchor locations that appear across multiple clusters — strong candidates for featured placement in the recommendation feed.
-
-## Results
-
-| Metric | Value |
-|---|---|
-| Users | 4,322 |
-| Locations | 53,520 |
-| Interactions (fact table) | 172,644 |
-| M1 cohort retention | 41.3% |
-| M3 cohort retention | 25–27% |
-| High-similarity user pairs | 342 |
-| Tight place clusters (Jaccard > 0.9) | 127 |
-| Nov 2025 MoM growth | ~11x spike |
-
-The geographic skew (Taiwan + Japan + HK = 73% of locations) also surfaced a product insight: Voyla's content graph is deep in East Asia but thin elsewhere. Any expansion into Southeast Asia or Europe starts from near-zero location density — a cold-start problem the similarity and co-occurrence models could help address as new saves accumulate.
+It also surfaced a product gap: 73% of locations are in Taiwan, Japan and Hong Kong, so expanding to Southeast Asia or Europe starts almost from zero, a cold-start problem the similarity models could help with as new saves come in.
