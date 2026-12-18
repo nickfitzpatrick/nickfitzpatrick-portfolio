@@ -11,10 +11,9 @@ const LIST_TOP = 200;          // Simple view: where the list starts under one r
 const HIT_RADIUS = 16;         // px around a dot that counts as hovering it
 
 // Opening a project: scroll to its card in the project-cards section of category `k` and open it
-// there (project-cards.js listens). Falls back to the case-study page if that section isn't on the page.
+// there (project-cards.js listens).
 function openProject(p, k, cats) {
   const cat = cats[k].id;
-  if (!document.getElementById(cat)?.matches('[data-pc]')) { location.href = p.href; return; }
   document.dispatchEvent(new CustomEvent('project:open', { detail: { cat, slug: p.slug } }));
 }
 
