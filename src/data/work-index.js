@@ -3,7 +3,8 @@
 // CATEGORIES  the hubs. `pos` is the hub's position as a fraction of the section [x, y].
 //             `id` is also the page anchor the hub scrolls to (#ai, #design, ...).
 // PROJECTS    one entry per project in src/content/projects (matched by `slug`).
-//             `title` and `hook` are written for this section; the thumbnail and the
+//             `title` and `hook` are written for this section; `short` (about 32 characters, one line)
+//             is the glanceable line on closed project cards (the full `hook` shows once a card opens); the thumbnail and the
 //             case-study link come from the project file itself.
 //             `cats` lists category ids. Two or more = the dot sits between hubs and glows gold.
 export const CATEGORIES = [
@@ -19,16 +20,16 @@ export const CATEGORIES = [
 
 // The first category in `cats` is the project's home: clicking its dot opens it in that section.
 export const PROJECTS = [
-  { slug: 'argus', title: 'Project Argus', hook: 'An optimization model that finds the lowest-cost satellite ground-station network for a given coverage goal.', cats: ['optimization'] },
-  { slug: 'raid', title: 'RAID', hook: 'A robot-learning model that predicts arm movements from just 25 demonstrations by retrieving similar past examples.', cats: ['ml'] },
-  { slug: 'geopogo', title: 'Geopogo', hook: "An AI platform that turns architects' site photos and early concepts into photorealistic designs, plus a building-code review pilot.", cats: ['ai'] },
-  { slug: 'sketchboard', title: 'Sketchboard', hook: 'An iPad app that turns a hand-drawn sketch and a spoken note into an app mockup.', cats: ['ai', 'design', 'product'] },
-  { slug: 'emilys-sales-log', title: "Emily's Sales Log Automation", hook: 'An automated workflow that turns a month of handwritten sales logs into vendor payout sheets and sales analytics, with the owner reviewing first.', cats: ['ai', 'product'] },
-  { slug: 'hermes-lab', title: 'Hermes Multi-Agent Lab', hook: 'A multi-agent AI environment, run from Slack, where one Hermes agent coordinates Claude, ChatGPT, Gemini and a local Qwen model.', cats: ['ai'] },
-  { slug: 'emergency-response', title: 'Emergency Response Allocation', hook: 'A decision-support dashboard showing where California should place emergency response centers and when crash risk peaks.', cats: ['optimization', 'ml'] },
-  { slug: 'water-quality', title: 'Water Quality Violations', hook: 'A prediction model that flags which California water systems are likely to break contamination limits.', cats: ['ml'] },
-  { slug: 'bizgrow-churn', title: 'BizGrow Customer Churn', hook: "A churn analysis that traced a SaaS company's spike in lost customers to one oversold feature, with $29M in contracts at risk.", cats: ['data'] },
-  { slug: 'ieor-visit-day', title: 'IEOR Visit Day Scheduler', hook: 'A scheduling tool that builds each visiting grad student a two-day schedule of faculty meetings from their preferences.', cats: ['optimization', 'product'] },
-  { slug: 'mars-power', title: 'Powering Mars Colonies', hook: 'A study comparing solar, fission and fusion power for Mars colonies of 6 to 2,000 people.', cats: ['optimization', 'data'] },
-  { slug: 'voyla-database', title: 'Voyla! Database Design', hook: 'A database system for a travel app, covering transactions, a data warehouse and an analytics dashboard.', cats: ['data'] },
+  { slug: 'argus', title: 'Project Argus', short: 'Optimal satellite ground stations', hook: 'An optimization model that finds the lowest-cost satellite ground-station network for a given coverage goal.', cats: ['optimization'] },
+  { slug: 'raid', title: 'RAID', short: 'Robot arm learns from 25 demos', hook: 'A robot-learning model that predicts arm movements from just 25 demonstrations by retrieving similar past examples.', cats: ['ml'] },
+  { slug: 'geopogo', title: 'Geopogo', short: 'AI design renders for architects', hook: "An AI platform that turns architects' site photos and early concepts into photorealistic designs, plus a building-code review pilot.", cats: ['ai'] },
+  { slug: 'sketchboard', title: 'Sketchboard', short: 'Turns sketches into app mockups', hook: 'An iPad app that turns a hand-drawn sketch and a spoken note into an app mockup.', cats: ['ai', 'design', 'product'] },
+  { slug: 'emilys-sales-log', title: "Emily's Sales Log Automation", short: 'Automates a shop’s vendor payouts', hook: 'An automated workflow that turns a month of handwritten sales logs into vendor payout sheets and sales analytics, with the owner reviewing first.', cats: ['ai', 'product'] },
+  { slug: 'hermes-lab', title: 'Hermes Multi-Agent Lab', short: 'One Slack hub for many AI agents', hook: 'A multi-agent AI environment, run from Slack, where one Hermes agent coordinates Claude, ChatGPT, Gemini and a local Qwen model.', cats: ['ai'] },
+  { slug: 'emergency-response', title: 'Emergency Response Allocation', short: 'Where CA should put responders', hook: 'A decision-support dashboard showing where California should place emergency response centers and when crash risk peaks.', cats: ['optimization', 'ml'] },
+  { slug: 'water-quality', title: 'Water Quality Violations', short: 'Predicts CA water violations', hook: 'A prediction model that flags which California water systems are likely to break contamination limits.', cats: ['ml'] },
+  { slug: 'bizgrow-churn', title: 'BizGrow Customer Churn', short: 'Why a SaaS firm lost customers', hook: "A churn analysis that traced a SaaS company's spike in lost customers to one oversold feature, with $29M in contracts at risk.", cats: ['data'] },
+  { slug: 'ieor-visit-day', title: 'IEOR Visit Day Scheduler', short: 'Auto-schedules grad visit days', hook: 'A scheduling tool that builds each visiting grad student a two-day schedule of faculty meetings from their preferences.', cats: ['optimization', 'product'] },
+  { slug: 'mars-power', title: 'Powering Mars Colonies', short: 'Best power mix for a Mars colony', hook: 'A study comparing solar, fission and fusion power for Mars colonies of 6 to 2,000 people.', cats: ['optimization', 'data'] },
+  { slug: 'voyla-database', title: 'Voyla! Database Design', short: 'Full data stack for a travel app', hook: 'A database system for a travel app, covering transactions, a data warehouse and an analytics dashboard.', cats: ['data'] },
 ];

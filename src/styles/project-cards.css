@@ -61,6 +61,10 @@
 .pc-card { font-family: var(--font-pc-text); }
 .pc-crumb { font-size: 14px; color: var(--pc-accent); max-height: 0; overflow: hidden; opacity: 0; transform: translateY(18px); transition: all .5s var(--out); }
 .pc-t { margin: 0; font-family: var(--font-pc-serif); font-size: 24px; font-weight: 500; letter-spacing: -.015em; line-height: 1.05; color: var(--pc-ink); transition: font-size .75s var(--e), letter-spacing .75s; }
+/* closed cards show the short line (`short` in work-index.js); open cards show the full hook */
+.pc-s { margin: 0; font-size: 13px; line-height: 1.5; color: var(--pc-mute); }
+.pc-card.open .pc-s, .pc-card.expanded .pc-s { display: none; }
+.pc-card:not(.open):not(.expanded) .pc-h { display: none; }
 .pc-h { margin: 0; font-size: 13px; line-height: 1.5; color: var(--pc-mute); transition: font-size .75s; }
 .pc-case { display: flex; flex-direction: column; padding: 0 2px 32px; opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .7s var(--out); }
 .pc-sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; border-bottom: 1px solid var(--pc-rule); padding: 44px 0; }
@@ -94,8 +98,8 @@
 
 /* closed card: the hook is cut to whole lines (with …) so text always stops short of the card's bottom edge;
    the script sets --pc-lines from the title's height */
-.pc-pin .pc-card:not(.open) .pc-h { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--pc-lines, 2); line-clamp: var(--pc-lines, 2); overflow: hidden; }
-.pc-pin .pc-card:not(.open) .pc-h[data-lines="0"] { display: none; }
+.pc-pin .pc-card:not(.open) .pc-s { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--pc-lines, 2); line-clamp: var(--pc-lines, 2); overflow: hidden; }
+.pc-pin .pc-card:not(.open) .pc-s[data-lines="0"] { display: none; }
 
 /* case-study scrollbar: thin and quiet, kept off the rounded corners (track inset by the corner radius) */
 .pc-scroll::-webkit-scrollbar { width: 6px; }
