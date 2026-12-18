@@ -10,22 +10,18 @@ image: /images/hermes-lab-cover.png
 
 ## Overview
 
-Hermes Multi-Agent Lab is a cheap, secure agent server that runs all the time on a 64 GB Mac mini. A group of us reach it through Slack and use it to test business ideas.
+AI agents can write code fast, but you can't trust it unreviewed, and running them on cloud services gets expensive. With a group of friends, I set up an always-on agent server on a 64 GB Mac mini that we use through Slack to test business ideas cheaply and safely.
 
-Each experiment tracks what it costs, how long it takes to review, and what actually came of it. The setup was built in November 2026 and is now in its experimental phase.
+Built in November 2026; now in its experimental phase.
 
 ## Process
 
-Security came first, and AI-written code only gets merged after a second model and automated checks sign off.
+Security came first. The agent runs on a locked-down account using local models, and only calls cloud models when a task needs more power. Only approved people can reach it, through Slack. We roll it out in four tested phases: secure foundation, prove the model works, add integrations, then allow more autonomy.
 
-**Setup.** Hermes Agent runs under a non-admin account on local Qwen models, with cloud models (DeepSeek, Kimi, Fable) added only when a task needs them. Access is through Tailscale, SSH keys and Screen Sharing, with Slack as the chat channel behind an allowlist. It rolls out in four tested phases: secure foundation, prove the model, add integrations, then allow autonomy.
+The core idea is that one AI checks another. A coder agent writes each experiment on its own branch, with its own tests. A separate reviewer model, with no ability to change anything, checks the work against a checklist (fair comparisons, sound numbers, no data leakage) and reports what it finds. Code merges only if the reviewer approves that exact version and every automated check passes. To test the reviewer, we plant bugs on purpose and see if it catches them.
 
-**Research pipeline.** A coder agent implements a written experiment exactly as specified, on its own git branch, with its own tests. A separate reviewer model, with every tool switched off, checks the work against a checklist (fair baselines, sound numbers, controlled randomness, no data leakage) and returns findings only. Code merges only if the reviewer approved that exact commit and it passes linting, type checks, tests and a dry run. The merge script refuses any change to the scripts, protocols or checks. Bugs are planted on purpose to test whether the reviewer catches them.
-
-It's built with Hermes Agent, local Qwen models, Slack, Tailscale, git, uv, ruff, pyright, pytest, Python and Bash.
+Built with Hermes Agent, local Qwen models, Slack, Tailscale and Python.
 
 ## Outcome
 
-The first supervised run worked end to end: on a small PCA experiment, the coder wrote 186 lines, the checks passed, the reviewer approved, and the code merged.
-
-The result is a multi-agent system where AI-written code reaches the main branch only after an independent model and automated checks agree, with security built in from the start.
+The first supervised run worked end to end: on a small data-analysis experiment, the coder wrote 186 lines, the reviewer approved, all checks passed, and the code merged.

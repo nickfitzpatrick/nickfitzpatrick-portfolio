@@ -10,20 +10,20 @@ image: /images/geopogo-cover.svg
 
 ## Overview
 
-Geopogo builds AI visualization tools for architects. I joined as AI Product & Engineering Lead and split my time between two projects: a generative design platform, and a pilot to automate building-code compliance review.
+Geopogo builds AI visualization tools for architects. From October 2025 to May 2026 I was AI Product & Engineering Lead, working on two projects: a generative design platform and a pilot to automate building-code compliance review.
 
 ## Generative Design Platform
 
-Architects upload a site photo and a rough concept, and get back a photorealistic render of the design standing in its real surroundings.
+Architects lose time turning rough concepts into visuals clients can react to. Our app lets them upload a site photo and an early concept, and get back a photorealistic render of the design in its real surroundings.
 
-I led UX/UI on a three-person engineering team, and we co-built and shipped the app in Python on Google's GenAI API. The core interaction is a conversation: architects add site photos, location data and early concepts, refine the result with their clients during meetings, and carry the approved direction into technical design.
+I led UX/UI on a three-person engineering team, and we built and shipped the app in Python on Google's GenAI API. The core interaction is a conversation: architects add photos, location and concepts, refine the result live with clients, then carry the approved direction into technical design. I worked with the founder and practicing architects to find where their workflow got stuck, and helped ship a redesigned landing page and early customer testing.
 
-Much of what shaped the product came from working with the founder and practicing architects to find where their workflow got stuck. I also helped ship a redesigned landing page and supported testing with early customers.
+## Building-Code Compliance Pilot
 
-## Automated Building-Code Compliance Review
+Checking blueprints against building code is slow and manual. With a Canadian architecture firm, we piloted an AI-assisted review, starting with doors, windows and wheelchair accessibility.
 
-Code-compliance review is largely manual. With a Canadian architecture firm, we piloted an AI-assisted workflow, starting with doors, windows and wheelchair accessibility.
+I designed the computer-vision data pipeline and database that turned about 100 real blueprints into structured training data. With the architects, I defined what to label, and coordinated the 10-person intern team doing the annotation while keeping the client and leadership aligned. I also built a retrieval step that pulls the relevant sections of the Canadian building code into the model's context.
 
-I designed the computer-vision data pipeline and database that turned about 100 real blueprints into structured, schema-valid training data. With the architects, I defined what to look for and how to label it, then coordinated a 10-person intern team on the annotation while moving the project forward with the client and company leadership.
+## Outcome
 
-I also built a retrieval component that brings the relevant sections of the Canadian building code into context for the model's compliance assessments.
+The design platform shipped and has been used by a few real customers. The compliance pilot produced a labeled blueprint dataset and a working partnership with one firm, with more firms in talks; the model was in training when my internship ended.

@@ -35,6 +35,6 @@ Optimizing for drive time beat clustering on average response time and coverage 
 | Mean drive time | 26.1 min | 33.4 min |
 | Reached within 10 min | 18.3% | 10.1% |
 
-The risk model beat the historical-rate baseline at every cutoff, catching 53.2% of accident cells in its top 100 (vs 51.4%), and nearly every test hour had at least one true accident cell in its top 100.
+The risk model edged out the historical-rate baseline at every cutoff, catching 53.2% of accident cells in its top 100 (vs 51.4%), and nearly every test hour had at least one true accident cell in its top 100.
 
 Both models live in a [two-track dashboard](https://erc-dashboard.onrender.com/): one track for comparing center placements, one giving dispatchers a ranked hourly deployment list. The natural next step is linking them, to show how much predicted risk falls within reach of an open center.
