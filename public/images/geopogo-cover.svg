@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <radialGradient id="g" cx="70%" cy="25%" r="70%"><stop offset="0" stop-color="#1fc3c3" stop-opacity=".22"/><stop offset="1" stop-color="#1fc3c3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4b5c"/><stop offset="1" stop-color="#d8a96a"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="#161616"/><rect width="800" height="500" fill="url(#g)"/>
+  <!-- concept: line drawing -->
+  <g fill="none" stroke="#9a9a9a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 380 H320"/>
+    <path d="M120 380 V230 L205 165 L290 230 V380"/>
+    <path d="M150 260 H190 V300 H150Z"/><path d="M220 260 H260 V300 H220Z"/><path d="M185 380 V330 H225 V380"/>
+  </g>
+  <!-- arrow -->
+  <path d="M355 275 H445" stroke="#1fc3c3" stroke-width="4" stroke-linecap="round"/>
+  <path d="M428 257 L448 275 L428 293" fill="none" stroke="#1fc3c3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- render: the building in its site -->
+  <rect x="480" y="120" width="240" height="280" rx="14" fill="url(#sky)"/>
+  <path d="M480 340 Q560 318 640 332 T720 326 V386 Q720 400 706 400 H494 Q480 400 480 386Z" fill="#26372b"/>
+  <path d="M530 340 V250 L600 198 L670 250 V340Z" fill="#e8e8e8"/>
+  <path d="M600 198 L670 250 V340 H600Z" fill="#bdbdbd"/>
+  <rect x="550" y="268" width="28" height="28" fill="#2a4b5c"/><rect x="622" y="268" width="28" height="28" fill="#20323d"/>
+  <rect x="585" y="306" width="30" height="34" fill="#3a3a3a"/>
+</svg>
