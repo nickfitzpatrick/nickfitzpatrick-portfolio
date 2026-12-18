@@ -118,6 +118,7 @@ export function initProjectCards(sectionEls) {
   function shut(st) { // undo the open state of the current card, without touching anything else
     const el = st.cards[st.open];
     el.classList.remove('open', 'scrolled');
+    el.querySelector('.pc-scroll').scrollTop = 0; // back to the top, or the closed card shows the end of the case study
     el.dataset.cursor = 'grow';
     place(el, st.open);
   }
