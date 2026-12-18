@@ -60,7 +60,6 @@ const titleLayout = (name: string) => {
 {categories.map((cat) => {
   const P = cat.projects, self = cat.id === SELF_CAT ? 1 : 0, pages = Math.ceil((P.length + self) / 4);
   const title = titleLayout(cat.name);
-  const nextOf = (i: number) => (P.length > 1 ? P[(i + 1) % P.length].title : undefined);
   return (
     <section class="pc" id={cat.id} data-pc data-pages={pages} aria-labelledby={`pc-${cat.id}`}>
       <div class="pc-pin">
@@ -84,14 +83,14 @@ const titleLayout = (name: string) => {
             <circle class="pc-node" cx={NODE[0]} cy={NODE[1]} r="14" fill="none" stroke="#d8b13a55" />
           </svg>
           {self > 0 && <SelfCard slot={SLOTS[0]} />}
-          {P.map((p, i) => <ProjectCaseCard p={p} i={i} category={cat.name} next={nextOf(i)} slot={SLOTS[(i + self) % 4]} />)}
+          {P.map((p, i) => <ProjectCaseCard p={p} i={i} category={cat.name} slot={SLOTS[(i + self) % 4]} />)}
         </div>
       </div>
       {Array.from({ length: pages - 1 }, () => <div class="pc-spacer" aria-hidden="true"></div>)}
       <div class="pc-list">
         <h2>{title.words.map((w) => <span>{w} </span>)}</h2>
         {self > 0 ? <SelfCard /> : <span class="pc-list-spot"><FishSpot scale={0.5} /></span>}
-        {P.map((p, i) => <ProjectCaseCard p={p} i={i} category={cat.name} next={nextOf(i)} />)}
+        {P.map((p, i) => <ProjectCaseCard p={p} i={i} category={cat.name} />)}
       </div>
     </section>
   );

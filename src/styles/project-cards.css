@@ -4,7 +4,7 @@
   - 3a  One pinned section per category; scroll swaps projects 4 at a time, lines rewire to the gold node.
   - 6a  Click a card: it unfolds to 80% of the viewport as frosted glass, the network blurs and keeps
         moving behind it. The case study scrolls inside the card (progress line on top).
-        Close with ×, Esc, or a click outside. "Next in <category>" moves to the next project in place.
+        Close with ×, Esc, or a click outside.
   - 7a  Switzer only, sentence-case labels.
   - Under 760px: stacked list; tapping a card expands its case study inline.
   Content: src/data/work-index.js + src/content/projects. Behaviour: src/scripts/project-cards.js.
@@ -77,9 +77,6 @@
 .pc-md table { border-collapse: collapse; font-size: 14px; } .pc-md th, .pc-md td { border-bottom: 1px solid #ffffff1c; padding: 6px 12px 6px 0; text-align: left; }
 .pc-md video, .pc-md img { width: 100%; border-radius: 10px; border: 1px solid #ffffff1c; margin: 0; }
 .pc-md .muted { font-size: 15px; color: var(--wi-mute); }
-.pc-next { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 0 4px; background: none; border: 0; border-top: 1px solid #ffffff1c; color: var(--wi-ink); cursor: pointer; text-align: left; }
-.pc-next span { font-size: 13px; color: var(--wi-mute); } .pc-next b { font-size: 36px; font-weight: 500; letter-spacing: -.035em; line-height: 1; }
-.pc-next:hover { color: var(--wi-teal); }
 .pc-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
   background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), #ffffff06, transparent 70%); }
 .pc-prog { position: absolute; left: 24px; right: 24px; top: 0; height: 2px; border-radius: 2px; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity .4s; }
@@ -88,7 +85,7 @@
   color: var(--wi-ink); font-size: 18px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .4s, border-color .2s; }
 .pc-x:hover { border-color: var(--wi-teal); }
 .pc-more { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 13px; color: var(--wi-mute); pointer-events: none; opacity: 0; transition: opacity .5s; }
-.pc :is(.pc-x, .pc-next, .pc-tick):focus-visible { outline: 1.5px solid var(--wi-ink); outline-offset: 3px; }
+.pc :is(.pc-x, .pc-tick):focus-visible { outline: 1.5px solid var(--wi-ink); outline-offset: 3px; }
 
 /* closed card: the hook is cut to whole lines (with …) so text always stops short of the card's bottom edge;
    the script sets --pc-lines from the title's height */
