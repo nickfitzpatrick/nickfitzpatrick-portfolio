@@ -67,7 +67,8 @@
 .pc-t { margin: 0; font-family: var(--font-pc-serif); font-size: 24px; font-weight: 500; letter-spacing: -.015em; line-height: 1.05; color: var(--pc-ink); transition: font-size .75s var(--e), letter-spacing .75s; }
 /* closed cards show the short line (`short` in work-index.js); open cards show the full hook */
 .pc-s { margin: 0; font-size: 13px; line-height: 1.5; color: var(--pc-mute); }
-.pc-card.open .pc-s, .pc-card.expanded .pc-s { display: none; }
+.pc-note { margin: -4px 0 0; font-size: 12px; line-height: 1.5; color: var(--wi-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-card.open :is(.pc-s, .pc-note), .pc-card.expanded :is(.pc-s, .pc-note) { display: none; }
 .pc-card:not(.open):not(.expanded) .pc-h { display: none; }
 .pc-h { margin: 0; font-size: 13px; line-height: 1.5; color: var(--pc-mute); transition: font-size .75s; }
 .pc-case { display: flex; flex-direction: column; padding: 0 2px 32px; opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .7s var(--out); }
