@@ -23,10 +23,10 @@ We followed the money first, then the support tickets, then usage.
 
 **What they complained about.** Compared with similar customers who stayed, their tickets mentioned "multi-warehouse" and "bulk upload" far more often. Sales had been pitching multi-warehousing as ready to use when it wasn't yet stable.
 
-**What it did to them.** Their productivity started higher, then fell 27% in month four, exactly when bulk-upload complaints peaked, and never recovered before they left.
+**What it did to them.** Their productivity (feature events per minute) started higher, then fell 27% in month four, exactly when bulk-upload complaints peaked, and never recovered before they left.
 
 ## Outcome
 
 The churn came from sales promising a feature that didn't work for these customers, not from price or competitors. About $29M in current contracts is at risk.
 
-We recommended two fixes. In the short term, sales should stop leading with the data warehouse feature and pitch what the product does today. In the long term, product should make fixing warehouse and bulk-upload reliability a priority, which would stop the drop in productivity behind most of the churn and open the door to larger enterprise customers.
+We recommended two fixes. In the short term, sales should stop leading with multi-warehousing and pitch what the product does today. In the long term, product should make fixing warehouse and bulk-upload reliability a priority, which would stop the drop in productivity behind most of the churn and open the door to larger enterprise customers.

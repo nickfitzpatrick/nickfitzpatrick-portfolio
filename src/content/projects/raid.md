@@ -18,15 +18,15 @@ World models have done well in games and locomotion but struggle with manipulati
 
 ## Process
 
-We built a small head that sits on a frozen GR-1 world model and predicts the action from the current state and the model's imagined next state.
+We built a small add-on to a pretrained, frozen world model (GR-1) and predicts the action from the current state and the model's imagined next state.
 
 It combines two guesses. One is a direct neural-network estimate. The other retrieves the three most similar transitions from a memory bank of training demonstrations and averages their actions. A learned gate decides, for each part of the action, how much to trust each guess; the gripper leans heavily on retrieval. During training, the retrieved guess was randomly dropped or jittered so the model couldn't simply copy it.
 
-We then tested fine-tuning with reinforcement learning (GRPO), and ran 171 training runs across 53 conditions, comparing encoders (DINOv2, SigLIP, GR-1) and baseline heads on the RoboMimic and LIBERO-Spatial benchmarks with 25 to 200 demonstrations.
+We then tested fine-tuning with reinforcement learning, and ran 171 training runs across 53 conditions, comparing encoders (DINOv2, SigLIP, GR-1) and baseline heads on the RoboMimic and LIBERO-Spatial benchmarks with 25 to 200 demonstrations.
 
 ## Outcome
 
-With only 25 demonstrations, RAID's action error was 6.5x lower than a direct model's, and it stayed ahead up to 200.
+With only 25 demonstrations, RAID's action error (mean squared error, lower is better) was 6.5x lower than a direct model's, and it stayed ahead up to 200.
 
 | Demonstrations | 25 | 50 | 100 | 200 |
 |---|---|---|---|---|

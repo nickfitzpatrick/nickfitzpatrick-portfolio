@@ -35,6 +35,6 @@ Every step has a demo-data mode, so the whole pipeline can be tried without Goog
 
 The first version was built in one day, and the full demo runs end to end, from setup to downloadable schedules by student or by faculty.
 
-On a demo of 25 students and 25 faculty, it scheduled 197 meetings. Every student got their first choice, and every student met all three of their top three.
+On demo data (25 students, 25 faculty), it scheduled 197 meetings. It hasn't run a real visit day yet. Every student got their first choice, and every student met all three of their top three.
 
 Next steps are connecting live Google Forms (OAuth), handling faculty who haven't responded, and tuning for real edge cases, like faculty who block a whole day.

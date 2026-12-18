@@ -28,7 +28,7 @@ export const PROJECTS = [
   { slug: 'emergency-response', title: 'Emergency Response Allocation', hook: 'A decision-support dashboard showing where California should place emergency response centers and when crash risk peaks.', cats: ['optimization', 'ml'] },
   { slug: 'water-quality', title: 'Water Quality Violations', hook: 'A prediction model that flags which California water systems are likely to break contamination limits.', cats: ['ml'] },
   { slug: 'bizgrow-churn', title: 'BizGrow Customer Churn', hook: "A churn analysis that traced a SaaS company's spike in lost customers to one oversold feature, with $29M in contracts at risk.", cats: ['data'] },
-  { slug: 'ieor-visit-day', title: 'IEOR Visit Day Scheduler', hook: 'A scheduling tool that builds each visiting grad student a two-day schedule of faculty meetings from their preferences.', cats: ['optimization', 'design'] },
+  { slug: 'ieor-visit-day', title: 'IEOR Visit Day Scheduler', hook: 'A scheduling tool that builds each visiting grad student a two-day schedule of faculty meetings from their preferences.', cats: ['optimization', 'product'] },
   { slug: 'mars-power', title: 'Powering Mars Colonies', hook: 'A study comparing solar, fission and fusion power for Mars colonies of 6 to 2,000 people.', cats: ['optimization', 'data'] },
   { slug: 'voyla-database', title: 'Voyla! Database Design', hook: 'A database system for a travel app, covering transactions, a data warehouse and an analytics dashboard.', cats: ['data'] },
 ];

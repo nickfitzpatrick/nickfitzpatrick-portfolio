@@ -20,11 +20,11 @@ At the time, the data held 4,322 users, 53,520 locations and 172,644 interaction
 
 The data moves through four layers: the app database, a pipeline, a warehouse, and the tools that analyze it.
 
-**App database.** A PostgreSQL design with 10 tables: five for things like users, places and tags, and five linking them. It's fully normalized so updates stay consistent, and new place attributes such as cuisine or price can be added without changing the schema.
+**App database.** A PostgreSQL design with 10 tables: five for things like users, places and tags, and five linking them. Each fact is stored once, so updates stay consistent, and new place attributes such as cuisine or price can be added without changing the schema.
 
 **Pipeline.** A Python job reloads the warehouse in parallel, driven by a config file, so adding a table is a config change rather than new code.
 
-**Warehouse.** A star schema on Azure PostgreSQL condenses the 10 tables into four dimensions around one interactions table, fast enough for the dashboard to query directly.
+**Warehouse.** A warehouse on Azure PostgreSQL reorganizes the 10 tables around one central table of user interactions, fast enough for the dashboard to query directly.
 
 **Analytics.** A five-tab Streamlit dashboard covers growth, user segments, geography and retention. In Databricks, Spark analyses predicted which users were losing engagement, found users with similar tastes, and grouped places that tend to be saved together.
 
