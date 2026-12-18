@@ -13,7 +13,7 @@ image: /images/ieor-cover.png
 
 ## Overview
 
-Each year, UC Berkeley's IEOR department hosts prospective graduate students for a two-day visit. This tool turns their preferences and faculty availability into a personal meeting schedule for every student.
+Each year, UC Berkeley's IEOR department hosts prospective graduate students for a two-day visit. Built as a summer project for the department, this tool turns their preferences and faculty availability into a personal meeting schedule for every student.
 
 Done by hand, it takes staff days of emails and calendar cross-checking, and the results are uneven: popular faculty get overbooked, students with niche interests get generic schedules, and every late change has to be rescheduled manually.
 
@@ -33,8 +33,8 @@ Every step has a demo-data mode, so the whole pipeline can be tried without Goog
 
 ## Outcome
 
-The first version was built in one day, and the full demo runs end to end, from setup to downloadable schedules by student or by faculty.
+The full demo runs end to end, from setup to downloadable schedules by student or by faculty.
 
-On demo data (25 students, 25 faculty), it scheduled 197 meetings. It hasn't run a real visit day yet. Every student got their first choice, and every student met all three of their top three.
+On demo data (25 students, 25 faculty), it scheduled 197 meetings. Every student got their first choice, and every student met all three of their top three. It hasn't run a real visit day yet.
 
 Next steps are connecting live Google Forms (OAuth), handling faculty who haven't responded, and tuning for real edge cases, like faculty who block a whole day.
