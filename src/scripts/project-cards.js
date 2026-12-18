@@ -60,8 +60,6 @@ export function initProjectCards(sectionEls) {
         el.classList.toggle('scrolled', sc.scrollTop > 20);
       });
       el.querySelector('.pc-x').addEventListener('click', (e) => { e.stopPropagation(); closeCard(st); });
-      const nx = el.querySelector('.pc-next');
-      if (nx) nx.addEventListener('click', (e) => { e.stopPropagation(); openCard(st, nextCard(st, i)); });
     });
     sec.querySelector('.pc-pin').addEventListener('click', (e) => { if (st.open >= 0 && !e.target.closest('.pc-card.open')) closeCard(st); });
     stage.querySelectorAll('.pc-tick').forEach((b) => b.addEventListener('click', () => jump(st, Number(b.dataset.k))));
@@ -84,15 +82,8 @@ export function initProjectCards(sectionEls) {
         if (!on && top < 0) window.scrollTo({ top: top + scrollY - 72, behavior: 'instant' });
       };
       el.pcToggle = toggle;
-      el.addEventListener('click', (e) => { if (!e.target.closest('.pc-next, a, video')) toggle(!el.classList.contains('expanded')); });
+      el.addEventListener('click', (e) => { if (!e.target.closest('a, video')) toggle(!el.classList.contains('expanded')); });
       el.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); toggle(!el.classList.contains('expanded')); } });
-      const nx = el.querySelector('.pc-next');
-      if (nx) nx.addEventListener('click', (e) => {
-        e.stopPropagation(); toggle(false);
-        const to = listCards[(i + 1) % listCards.length];
-        to.classList.add('expanded'); to.setAttribute('aria-expanded', 'true'); syncFish();
-        window.scrollTo({ top: to.getBoundingClientRect().top + scrollY - 20, behavior: reduced ? 'auto' : 'smooth' });
-      });
     });
     return st;
   });
@@ -103,13 +94,6 @@ export function initProjectCards(sectionEls) {
     e.preventDefault(); e.stopPropagation();
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     navName?.focus({ preventScroll: true });
-  }
-
-  // "Next in <category>": the following project card, skipping the self card.
-  function nextCard(st, i) {
-    let j = i;
-    do j = (j + 1) % st.n; while (st.cards[j].dataset.self !== undefined && j !== i);
-    return j;
   }
 
   function jump(st, k) {

@@ -6,10 +6,9 @@ interface Props {
   p: { slug: string; title: string; hook: string; thumb: string; big: string; meta: (string | undefined)[][]; sections: { label: string; html: string }[] };
   i: number;
   category: string;
-  next?: string;
   slot?: number[];
 }
-const { p, i, category, next, slot } = Astro.props;
+const { p, i, category, slot } = Astro.props;
 const pad = (v: number) => String(v).padStart(2, '0');
 ---
 <article class="pc-card" tabindex="0" aria-label={`${p.title}: open case study`} data-i={i} data-slug={p.slug}
@@ -26,7 +25,6 @@ const pad = (v: number) => String(v).padStart(2, '0');
       {p.sections.map((s, k) => (
         <div class="pc-sec"><span class="pc-lab">({pad(k + 1)}) {s.label}</span><div class="pc-md" set:html={s.html} /></div>
       ))}
-      {next && <button type="button" class="pc-next" data-snap><span>Next in {category}</span><b>{next} →</b></button>}
     </div>
   </div></div>
   <div class="pc-sheen"></div>
